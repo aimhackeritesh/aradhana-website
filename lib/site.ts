@@ -6,5 +6,5 @@
  * for local dev and as a safe default until the final domain is confirmed.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://aradhanaastro.com'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aradhnaastro.com'
 ).replace(/\/$/, '');

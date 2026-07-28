@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Official Netlify runtime for Next.js — handles the App Router, image
+# optimization and route handling. Netlify installs it automatically for
+# Next.js sites; declaring it here keeps the build reproducible.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "22"
