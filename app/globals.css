@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon-900: #5C0A0A;
+  --color-maroon-800: #7A1212;
+  --color-maroon-700: #9B1B1B;
+  --color-gold-500: #D4A537;
+  --color-gold-400: #E5B94A;
+  --color-gold-100: #FBF1D6;
+  --color-cream-50: #FFF9EC;
+  --color-ink-900: #2A1810;
+  --color-ink-600: #5C4A3D;
+  --color-saffron-500: #E87722;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-devanagari: var(--font-tiro), serif;
+
+  --background-gold-gradient: linear-gradient(135deg, #FBF1D6 0%, #FFF9EC 50%, #FBF1D6 100%);
+}
+
+/* Auto-scrolling marquee used by CertificatesCarousel.
+   The track is doubled (2× items). --marquee-dist is set inline to -(N × SLOT)px,
+   which equals exactly one full set width, so the loop is seamless. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--marquee-dist)); }
+}
+
+@layer base {
+  /* Smooth scrolling is handled by Lenis (see components/providers/SmoothScroll).
+     Native `scroll-behavior: smooth` is intentionally omitted — it fights Lenis's
+     RAF loop and produces janky double-easing. */
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
