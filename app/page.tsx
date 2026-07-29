@@ -7,6 +7,7 @@ import AboutTeaser from '@/components/home/AboutTeaser';
 import FounderBanner from '@/components/home/FounderBanner';
 import SecretaryCard from '@/components/about/SecretaryCard';
 import RecognitionHighlights from '@/components/home/RecognitionHighlights';
+import PhotoWall from '@/components/home/PhotoWall';
 import ConsultationForm from '@/components/home/ConsultationForm';
 import BooksStrip from '@/components/books/BooksStrip';
 import CertificatesSection from '@/components/home/CertificatesSection';
@@ -28,6 +29,8 @@ export default function HomePage() {
       {/* Social proof sits high — Sonu Sood felicitation and Justdial standing
           build trust before the visitor has to decide anything. */}
       <RecognitionHighlights />
+      {/* Every supplied photograph, directly beneath the Justdial band. */}
+      <PhotoWall />
       <ServicesPreview />
       {/* Lead capture immediately after services, while intent is highest. */}
       <ConsultationForm />
