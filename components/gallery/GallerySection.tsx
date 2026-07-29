@@ -3,26 +3,22 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { GalleryImage } from '@/lib/gallery';
 
-type Tab = 'highlights' | 'certificates' | 'awards';
-
-type Props = {
-  certificates: GalleryImage[];
-  awards: GalleryImage[];
-  highlights?: GalleryImage[];
+export type GallerySectionDef = {
+  key: string;
+  label: string;
+  blurb?: string;
+  images: GalleryImage[];
 };
 
-export default function GallerySection({ certificates, awards, highlights = [] }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>(
-    highlights.length > 0 ? 'highlights' : 'certificates'
-  );
+type Props = { sections: GallerySectionDef[] };
+
+export default function GallerySection({ sections }: Props) {
+  const visible = sections.filter((s) => s.images.length > 0);
+  const [activeTab, setActiveTab] = useState<string>(visible[0]?.key ?? '');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const images =
-    activeTab === 'highlights'
-      ? highlights
-      : activeTab === 'certificates'
-        ? certificates
-        : awards;
+  const current = visible.find((s) => s.key === activeTab) ?? visible[0];
+  const images = current?.images ?? [];
   const isOpen = lightboxIndex !== null;
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -57,15 +53,7 @@ export default function GallerySection({ certificates, awards, highlights = [] }
     <>
       {/* Tab selector */}
       <div className="flex justify-center mb-10" role="tablist" aria-label="Gallery categories">
-        {(
-          [
-            ...(highlights.length > 0
-              ? [{ key: 'highlights' as Tab, label: 'Recognition & Honours' }]
-              : []),
-            { key: 'certificates', label: 'Student Certificates' },
-            { key: 'awards', label: "Founder's Honours & Awards" },
-          ] as { key: Tab; label: string }[]
-        ).map(({ key, label }) => (
+        {visible.map(({ key, label }) => (
           <button
             key={key}
             role="tab"
@@ -90,19 +78,9 @@ export default function GallerySection({ certificates, awards, highlights = [] }
         role="tabpanel"
         aria-labelledby={`gallery-tab-${activeTab}`}
       >
-        {activeTab === 'highlights' && (
+        {current?.blurb && (
           <p className="font-sans text-sm text-[var(--color-ink-600)] text-center mb-8 max-w-xl mx-auto">
-            Felicitations and honours received by Dr. Aradhana Bhatnagar and the Aradhana Astro Research Society on national and international stages.
-          </p>
-        )}
-        {activeTab === 'certificates' && (
-          <p className="font-sans text-sm text-[var(--color-ink-600)] text-center mb-8 max-w-xl mx-auto">
-            Certificates awarded to students who successfully completed courses at Aradhana Astro Research Society (Regd.), Gwalior.
-          </p>
-        )}
-        {activeTab === 'awards' && (
-          <p className="font-sans text-sm text-[var(--color-ink-600)] text-center mb-8 max-w-xl mx-auto">
-            Honorary titles and national recognition received by the late Shri Ashok Kumar Bhatnagar — Jyotishacharya, Jyotish Martand, Jyotish Mahamahopadhyaya, and more.
+            {current.blurb}
           </p>
         )}
 
@@ -115,7 +93,7 @@ export default function GallerySection({ certificates, awards, highlights = [] }
               aria-label={`View: ${img.caption}`}
             >
               {img.placeholder ? (
-                <GalleryPlaceholder label={img.caption} index={idx + 1} type={activeTab} />
+                <GalleryPlaceholder label={img.caption} index={idx + 1} type={current?.key ?? ""} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -165,7 +143,7 @@ export default function GallerySection({ certificates, awards, highlights = [] }
                 <GalleryPlaceholder
                   label={images[lightboxIndex].caption}
                   index={lightboxIndex + 1}
-                  type={activeTab}
+                  type={current?.key ?? ""}
                   large
                 />
               ) : (
@@ -218,7 +196,7 @@ function GalleryPlaceholder({
 }: {
   label: string;
   index: number;
-  type: Tab;
+  type: string;
   large?: boolean;
 }) {
   const typeLabel = type === 'certificates' ? 'Certificate' : 'Award';
