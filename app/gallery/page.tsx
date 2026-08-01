@@ -7,7 +7,6 @@ import {
   HIGHLIGHTS,
   FOUNDER_PHOTOS,
   EVENTS,
-  PORTRAITS,
 } from '@/lib/gallery';
 import { buildMetadata } from '@/lib/seo';
 
@@ -65,11 +64,6 @@ export default function GalleryPage() {
               blurb:
                 'Certificates awarded to students who successfully completed courses at Aradhana Astro Research Society (Regd.), Gwalior.',
               images: CERTIFICATES,
-            },
-            {
-              key: 'portraits',
-              label: 'Portraits',
-              images: PORTRAITS,
             },
             {
               key: 'awards',

@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import OrnamentalDivider from '@/components/ui/OrnamentalDivider';
-import { FOUNDER_PHOTOS, EVENTS, PORTRAITS } from '@/lib/gallery';
+import { FOUNDER_PHOTOS, EVENTS } from '@/lib/gallery';
 
 /**
  * Every supplied photograph, shown on the home page directly beneath the
  * Justdial / recognition band. The founder's photographs lead, then Society
- * events, then portraits.
+ * events. Personal portraits are deliberately excluded.
  *
  * Plain <img loading="lazy"> rather than next/image: there are ~47 images here
  * and they are decorative thumbnails linking through to /gallery, so the
  * optimizer round-trip costs more than it saves. Only the first row is eager.
  */
-const ALL = [...FOUNDER_PHOTOS, ...EVENTS, ...PORTRAITS];
+const ALL = [...FOUNDER_PHOTOS, ...EVENTS];
 
 export default function PhotoWall() {
   return (

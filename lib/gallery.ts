@@ -434,15 +434,4 @@ export const EVENTS: GalleryImage[] = [
   { id: 'seminar-address', src: '/images/gallery/events/seminar-address.jpg', caption: 'Addressing a seminar audience', alt: 'Dr. Aradhana Bhatnagar speaking from the podium at a seminar', placeholder: false },
   { id: 'with-family-and-colleagues', src: '/images/gallery/events/with-family-and-colleagues.jpg', caption: 'With family and colleagues of the Society', alt: 'Members of the Aradhana Astro Research Society photographed together', placeholder: false },
   { id: 'award-medal-plaque', src: '/images/gallery/events/award-medal-plaque.jpg', caption: 'Medal and citation received by the Society', alt: 'Framed award medal and citation presented to Aradhana Astro Research Society', placeholder: false },
-  { id: 'at-work', src: '/images/gallery/events/at-work.jpg', caption: 'At work — consultations and research', alt: 'Dr. Aradhana Bhatnagar at her desk working on astrological research', placeholder: false },
-];
-
-// Portrait photographs. Stored at /public/images/gallery/portraits/
-export const PORTRAITS: GalleryImage[] = [
-  { id: 'aradhana-1', src: '/images/gallery/portraits/aradhana-1.jpg', caption: 'Dr. Aradhana Bhatnagar', alt: 'Portrait of Dr. Aradhana Bhatnagar', placeholder: false },
-  { id: 'aradhana-2', src: '/images/gallery/portraits/aradhana-2.jpg', caption: 'Dr. Aradhana Bhatnagar', alt: 'Portrait of Dr. Aradhana Bhatnagar in a red and gold outfit', placeholder: false },
-  { id: 'aradhana-3', src: '/images/gallery/portraits/aradhana-3.jpg', caption: 'Dr. Aradhana Bhatnagar', alt: 'Portrait of Dr. Aradhana Bhatnagar seated', placeholder: false },
-  { id: 'aradhana-4', src: '/images/gallery/portraits/aradhana-4.jpg', caption: 'Dr. Aradhana Bhatnagar', alt: 'Portrait of Dr. Aradhana Bhatnagar in a floral outfit', placeholder: false },
-  { id: 'aradhana-5', src: '/images/gallery/portraits/aradhana-5.jpg', caption: 'Dr. Aradhana Bhatnagar', alt: 'Portrait of Dr. Aradhana Bhatnagar', placeholder: false },
-  { id: 'archana-rathore', src: '/images/gallery/portraits/archana-rathore.jpg', caption: 'Archana Rathore — Secretary, Aradhana Astro Research Society', alt: 'Portrait of Archana Rathore, Secretary of Aradhana Astro Research Society', placeholder: false },
 ];
