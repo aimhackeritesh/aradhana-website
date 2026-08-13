@@ -13,6 +13,96 @@ export type BlogPost = {
  */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: '2026-08-13-db9vcxrdxxn',
+    title: 'SUN SURYA IN ALL 12 HOUSES What Does It Reveal About…',
+    date: '2026-08-13',
+    image: '/images/blog/2026-08-13-db9vcxrdxxn.jpg',
+  },
+  {
+    slug: '2026-08-12-db7knrsdnpq',
+    title: 'MARS ENTERS ARDRA RAHU NAKSHATRA 12 August 2 September…',
+    date: '2026-08-12',
+    image: '/images/blog/2026-08-12-db7knrsdnpq.jpg',
+  },
+  {
+    slug: '2026-08-11-db4h1bkjcao',
+    title: 'This chart gives such a detailed look into the Pisces Ascend…',
+    date: '2026-08-11',
+    image: '/images/blog/2026-08-11-db4h1bkjcao.jpg',
+  },
+  {
+    slug: '2026-08-10-db1-smmigh1',
+    title: 'Dive deep into the world of Aquarius This chart breaks d…',
+    date: '2026-08-10',
+    image: '/images/blog/2026-08-10-db1-smmigh1.jpg',
+  },
+  {
+    slug: '2026-08-09-dbzanrpduvl',
+    title: 'Dive into the fascinating world of Vedic astrology with me…',
+    date: '2026-08-09',
+    image: '/images/blog/2026-08-09-dbzanrpduvl.jpg',
+  },
+  {
+    slug: '2026-08-08-dbw0r75j',
+    title: 'Delving into Sagittarius Ascendant insights today It\'s fa…',
+    date: '2026-08-08',
+    image: '/images/blog/2026-08-08-dbw0r75j.jpg',
+  },
+  {
+    slug: '2026-08-07-dbup1migdwu',
+    title: 'Delving into the world of Vedic astrology with this insightf…',
+    date: '2026-08-07',
+    image: '/images/blog/2026-08-07-dbup1migdwu.jpg',
+  },
+  {
+    slug: '2026-08-06-dbrrpatj3o7',
+    title: 'Exploring the fascinating world of Libra Ascendants This…',
+    date: '2026-08-06',
+    image: '/images/blog/2026-08-06-dbrrpatj3o7.jpg',
+  },
+  {
+    slug: '2026-08-05-dbpwjb4fbub',
+    title: 'Mercury\'s journey through Cancer until August 22 2026 is a…',
+    date: '2026-08-05',
+    image: '/images/blog/2026-08-05-dbpwjb4fbub.jpg',
+  },
+  {
+    slug: '2026-08-04-dbmk0amjbmt',
+    title: 'VIRGO ASCENDANT Kanya Lagna Strength Weakness Naksh…',
+    date: '2026-08-04',
+    image: '/images/blog/2026-08-04-dbmk0amjbmt.jpg',
+  },
+  {
+    slug: '2026-08-03-dbj7qmkl7nn',
+    title: 'Decoding the Leo Ascendant It\'s fascinating how our birt…',
+    date: '2026-08-03',
+    image: '/images/blog/2026-08-03-dbj7qmkl7nn.jpg',
+  },
+  {
+    slug: '2026-08-02-dbijquhga1r',
+    title: 'MARS TRANSIT IN GEMINI 2 August 18 September 2026 Ma…',
+    date: '2026-08-02',
+    image: '/images/blog/2026-08-02-dbijquhga1r.jpg',
+  },
+  {
+    slug: '2026-08-02-dbhxyu6lk4f',
+    title: 'I just found some fascinating insights about Cancer Ascendan…',
+    date: '2026-08-02',
+    image: '/images/blog/2026-08-02-dbhxyu6lk4f.jpg',
+  },
+  {
+    slug: '2026-08-01-dbf',
+    title: 'Rahu is entering Dhanishtha Nakshatra from August 2 2026 t…',
+    date: '2026-08-01',
+    image: '/images/blog/2026-08-01-dbf.jpg',
+  },
+  {
+    slug: '2026-08-01-dbexcoffiqw',
+    title: 'Feeling introspective today diving into the fascinating wor…',
+    date: '2026-08-01',
+    image: '/images/blog/2026-08-01-dbexcoffiqw.jpg',
+  },
+  {
     slug: '2026-07-29-dbxj3shj583',
     title: 'गुरु पूर्णिमा की हार्दिक शुभकामनाएँ Today, on Guru Purnima…',
     date: '2026-07-29',
