@@ -1,0 +1,61 @@
+# Decap CMS — the "add a post" screen at /admin
+#
+# Publishing writes a markdown file into content/blog and commits it to GitHub.
+# Netlify sees the commit, rebuilds, and the post is live in about two minutes.
+# lib/posts.ts reads those files at build time.
+
+backend:
+  name: github
+  repo: aimhackeritesh/aradhana-website
+  branch: main
+
+# Uploaded images land here and are served from /images/blog/...
+media_folder: public/images/blog
+public_folder: /images/blog
+
+site_url: https://aradhnaastro.com
+display_url: https://aradhnaastro.com
+logo_url: https://aradhnaastro.com/images/logo.png
+
+# Warn before navigating away with unsaved work
+publish_mode: simple
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    description: >-
+      Add an Instagram post to the website. Upload the picture, give it a
+      heading, pick the date, then press Publish. It appears on the website in
+      about two minutes.
+    folder: content/blog
+    create: true
+    delete: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date | date("D MMM YYYY")}} — {{title}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - label: This month
+        field: date
+        pattern: '{{year}}-{{month}}'
+    fields:
+      - label: Picture
+        name: image
+        widget: image
+        hint: The Instagram picture. Portrait pictures look best.
+        media_library:
+          config:
+            multiple: false
+
+      - label: Heading
+        name: title
+        widget: string
+        hint: A short heading, e.g. "Mars enters Ardra Nakshatra".
+
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: 'DD-MM-YYYY'
+        time_format: false
+        picker_utc: true
+        hint: Newest posts show first on the home page.

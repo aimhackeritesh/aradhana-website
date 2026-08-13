@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // The CMS login screen — nothing for a crawler to index.
+      disallow: '/admin',
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

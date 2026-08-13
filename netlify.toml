@@ -10,3 +10,17 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The CMS lives at /admin as a plain static page in public/admin. Next.js does
+# not resolve directory index files out of public/, so point both /admin and
+# /admin/ at the file explicitly. Real files (config.yml) still win over these
+# rules because force is false by default.
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/"
+  to = "/admin/index.html"
+  status = 200
