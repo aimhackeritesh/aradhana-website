@@ -55,7 +55,8 @@ collections:
       - label: Date
         name: date
         widget: datetime
-        date_format: 'DD-MM-YYYY'
+        # Must stay ISO: lib/posts.ts sorts these as plain strings.
+        date_format: 'YYYY-MM-DD'
         time_format: false
         picker_utc: true
         hint: Newest posts show first on the home page.

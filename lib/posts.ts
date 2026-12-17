@@ -39,6 +39,17 @@ function parseFrontMatter(raw: string): Record<string, string> {
   return out;
 }
 
+/**
+ * Posts are sorted and rendered as plain ISO strings, so anything else has to
+ * be converted on the way in: a DD-MM-YYYY date sorts below every real post and
+ * renders as "Invalid Date".
+ */
+function normalizeDate(raw: string): string {
+  const value = raw.trim().slice(0, 10);
+  const dmy = value.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  return dmy ? `${dmy[3]}-${dmy[2]}-${dmy[1]}` : value;
+}
+
 function loadPosts(): BlogPost[] {
   let files: string[] = [];
   try {
@@ -55,8 +66,9 @@ function loadPosts(): BlogPost[] {
       return {
         slug,
         title: fm.title || 'Astrological insight',
-        // CMS datetime widgets can emit a full timestamp; keep only the date part
-        date: (fm.date || '').slice(0, 10),
+        // CMS datetime widgets can emit a full timestamp; keep only the date
+        // part, and accept DD-MM-YYYY, which sorts and parses as nonsense.
+        date: normalizeDate(fm.date || ''),
         image: fm.image,
       } satisfies BlogPost;
     })
